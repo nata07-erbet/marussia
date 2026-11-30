@@ -28,6 +28,10 @@ const useAuthModal = ({ onClickRegistration, onClickAuthSign, onClose }: IUseAut
   ] = usePostLoginMutation();
 
   const [isShowPopUpAuth, setIsShowPopUpAuth] = useState(false);
+  
+  const showPopUpAuth = () => {
+    if(!isShowPopUpAuth) setIsShowPopUpAuth(true);
+  };
 
   const handleClickAuth = () => {
     onClickAuthSign();

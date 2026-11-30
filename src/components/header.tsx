@@ -57,10 +57,6 @@ type HeaderProps = {
 
 function Header({ profileData }: HeaderProps) {
   const location = useLocation();
-
-  const [isShowPopUpAuth, setIsShowPopUpAuth] = useState(false);
-  const [isShowPopUpRegister, setIsShowPopUpRegister] = useState(false);
-  const [isShowSuccessPopUp, setIsShowSuccessPopUp] = useState(false);
   
   const classNavUser = classNames({
     'nav-list__item-link': true,
@@ -68,6 +64,7 @@ function Header({ profileData }: HeaderProps) {
   });
 
   const {
+    isShowPopUpAuth,
     postLogin,
     handleClickAuth,
     handleClosePopUpAuth,
