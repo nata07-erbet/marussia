@@ -6,7 +6,7 @@ import classNames from 'classnames';
 import { AuthPopUp } from '../components/pop-up/auth-pop-up';
 import { RegisterPopUp } from '../components/pop-up/register-pop-up';
 import { SuccessPopUp } from '../components/pop-up/success-pop-up';
-import { IProfile } from '../types/types';
+import { IOutletContext } from '../types/types';
 import { useAuthModal } from '../hooks/useAuthModal';
 import { useRegistrationModal } from '../hooks/useRegistrationModal';
 import { useSuccessModal } from '../hooks/useSuccessModal';
@@ -46,10 +46,7 @@ const LinkNav = styled.a`
 
 function Header() {
   const location = useLocation();
-  const { isAuthenticated, profileData } = useOutletContext<{
-    isAuthenticated: boolean;
-    profileData: IProfile | undefined;
-  }>();
+  const { isAuthenticated, profileData } = useOutletContext<IOutletContext>();
 
   const classNavUser = classNames({
     'nav-list__item-link': true,

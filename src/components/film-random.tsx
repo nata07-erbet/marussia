@@ -122,15 +122,9 @@ type TFilmRandomProps = {
 
 function FilmRandom({ movieRandom, onClickRefetch }: TFilmRandomProps) {
   const navigate = useNavigate();
-  const [isFavorite, setIsFavorite] = useState(false);
   const [isShowTailer, setIsShowTailer] = useState(false);
 
-  const { data } = useOutletContext<{ data: IProfile }>();
-
-  const { handleAddToFavorites } = useFavoriteToggle({
-    isAuthenticated: true, //!!data
-    onClickFavoriteAdd: () => setIsFavorite(true),
-    onClickFavoriteRemove: () => setIsFavorite(false),
+  const { isFavorite, handleToggleFavorites } = useFavoriteToggle({
     onClickAuth: () => console.log('Show pop-up-auth')
   });
 
@@ -140,7 +134,6 @@ function FilmRandom({ movieRandom, onClickRefetch }: TFilmRandomProps) {
   });
 
   const movieId = movieRandom && movieRandom.id;
-  console.log(movieId);
 
   const handleRestartPage = () => {
     onClickRefetch();
@@ -148,7 +141,6 @@ function FilmRandom({ movieRandom, onClickRefetch }: TFilmRandomProps) {
 
   const handleClickToFilmPage = () => {
     if (movieRandom) {
-      const movieId = movieRandom && movieRandom.id;
       const href = `/genres/${movieRandom.genres[0]}/film/${movieRandom.id}`;
       navigate(href);
     }
@@ -209,7 +201,7 @@ function FilmRandom({ movieRandom, onClickRefetch }: TFilmRandomProps) {
               className='button-action__item button-action__item--favorites'
               onClick={() => {
                 if (!movieId) return;
-                handleAddToFavorites(movieId);
+                handleToggleFavorites(movieId);
               }}
             >
               <Icon
