@@ -9,8 +9,8 @@ import { AppRoutes } from '../const/const';
 
 interface IUseAuthModal {
   onClickRegistration: () => void
-  onClickAuthSign: () => void
-  onClose: () => void
+  onClickAuthSign?: () => void
+  onClose?: () => void
 }
 const useAuthModal = ({ onClickRegistration, onClickAuthSign, onClose }: IUseAuthModal) => {
 
@@ -28,32 +28,35 @@ const useAuthModal = ({ onClickRegistration, onClickAuthSign, onClose }: IUseAut
   ] = usePostLoginMutation();
 
   const [isShowPopUpAuth, setIsShowPopUpAuth] = useState(false);
-  
-  const showPopUpAuth = () => {
-    if(!isShowPopUpAuth) setIsShowPopUpAuth(true);
-  };
+
+ const showPopUpAuth = () => {
+  if(!isShowPopUpAuth) setIsShowPopUpAuth(true);
+ };
 
   const handleClickAuth = () => {
-    onClickAuthSign();
+    setIsShowPopUpAuth(true);
+    onClickAuthSign?.();
   };
 
   const handleClosePopUpAuth = () => {
-    onClose();
+    onClose?.();
+    setIsShowPopUpAuth(false)
   };
 
   const handleAuthSubmit = () => {
-    onClose();
+    onClose?.();
     setIsShowPopUpAuth(false);
   };
 
   const handleClickRegistration = () => {
-    onClose();
+    onClose?.();
     setIsShowPopUpAuth(false);
     onClickRegistration();
   };
 
   return {
     postLogin,
+    showPopUpAuth,
     isShowPopUpAuth,
     handleClickAuth,
     handleClosePopUpAuth,

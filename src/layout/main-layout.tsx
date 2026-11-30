@@ -2,15 +2,14 @@ import { Outlet } from "react-router";
 import { Header } from "../components/header";
 import { SamplePage } from "../pages/sample-page";
 import { Footer } from "../components/footer";
-import { useGetProfileQuery } from '../services/user-api';
+import { useOutletContext } from "react-router";
+
 
 function MainOutlet () {
-   const { data } = useGetProfileQuery();
-
     return (
         <SamplePage>
-            <Header profileData={data}/>
-            <Outlet context={{ data }}/>
+            <Header/>
+            <Outlet context={useOutletContext()}/>
             <Footer />
         </SamplePage>
     );

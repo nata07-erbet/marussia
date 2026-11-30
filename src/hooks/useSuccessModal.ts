@@ -8,7 +8,14 @@ interface IUseSuccessModal {
 function useSuccessModal ({ onSignUp }: IUseSuccessModal) {
    const [ isShowSuccessPopUp, setIsShowSuccessPopUp ] = useState(false);
 
+   const showPopUpSuccess = () => {
+    if(!isShowSuccessPopUp) {
+      setIsShowSuccessPopUp(true);
+    }
+   };
+
   const handleClickEnterSuccess= () => {
+    setIsShowSuccessPopUp(false);
     onSignUp();
   };
 
@@ -17,6 +24,8 @@ function useSuccessModal ({ onSignUp }: IUseSuccessModal) {
     };
 
   return {
+    showPopUpSuccess,
+    isShowSuccessPopUp,
     handleClickEnterSuccess,
     handleClosePopUpSuccess
   };

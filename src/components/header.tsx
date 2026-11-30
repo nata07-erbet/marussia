@@ -1,14 +1,8 @@
-import { useState } from 'react';
 import styled from 'styled-components';
-import { useLocation, useNavigate } from 'react-router';
+import { useLocation, useNavigate, useOutletContext } from 'react-router';
 import { AppRoutes, NavMap } from '../const/const';
 import { Search } from './search/search';
 import classNames from 'classnames';
-import { useGetProfileQuery } from '../services/auth-api';
-import {
-  usePostLoginMutation,
-  usePostRegistrationDataMutation
-} from '../services/auth-api';
 import { AuthPopUp } from '../components/pop-up/auth-pop-up';
 import { RegisterPopUp } from '../components/pop-up/register-pop-up';
 import { SuccessPopUp } from '../components/pop-up/success-pop-up';
@@ -50,57 +44,52 @@ const LinkNav = styled.a`
   color: #fff;
 `;
 
-type HeaderProps = {
-  profileData: IProfile | undefined;
-  
-};
-
-function Header({ profileData }: HeaderProps) {
+function Header() {
   const location = useLocation();
-  
+  const { isAuthenticated, profileData } = useOutletContext<{
+    isAuthenticated: boolean;
+    profileData: IProfile | undefined;
+  }>();
+
   const classNavUser = classNames({
     'nav-list__item-link': true,
-    active: profileData
+    active: isAuthenticated
   });
 
   const {
-    isShowPopUpAuth,
+    showPopUpSuccess,
+    isShowSuccessPopUp,
+    handleClickEnterSuccess,
+    handleClosePopUpSuccess
+  } = useSuccessModal({
+    onSignUp: () => {
+      showPopUpAuth();
+    }
+  });
+
+  const {
+    postData,
+    showPopUpRegistration,
+    isShowPopUpRegister,
+    handleClosePopUpRegister,
+    handleClickAuthPass,
+    handleRegisterSubmit
+  } = useRegistrationModal({
+    onSubmitSuccess: () => {
+      showPopUpSuccess();
+    }
+  });
+
+  const {
     postLogin,
-    handleClickAuth,
+    showPopUpAuth,
+    isShowPopUpAuth,
     handleClosePopUpAuth,
     handleAuthSubmit,
     handleClickRegistration
   } = useAuthModal({
     onClickRegistration: () => {
-      setIsShowPopUpRegister(true);
-    },
-    onClickAuthSign: () => {
-      setIsShowPopUpAuth(true);
-    },
-    onClose: () => {
-      setIsShowPopUpAuth(false)
-    }
-  });
-
-  const {
-    handleClosePopUpRegister,
-    postData,
-    handleClickAuthPass,
-    handleRegisterSubmit
-  } = useRegistrationModal({
-    onClickAuthReg: () => {
-      setIsShowPopUpRegister(false);
-    },
-    onSubmitSuccess: () => {
-      setIsShowPopUpRegister(false);
-      setIsShowSuccessPopUp(true);
-    }
-  });
-
-  const { handleClickEnterSuccess, handleClosePopUpSuccess } = useSuccessModal({
-    onSignUp: () => {
-      setIsShowSuccessPopUp(false)
-      setIsShowPopUpAuth(true);
+      showPopUpRegistration();
     }
   });
 
@@ -143,9 +132,9 @@ function Header({ profileData }: HeaderProps) {
             <Search />
             <LinkNav
               className={classNavUser}
-              onClick={handleClickAuth}
+              onClick={showPopUpAuth}
             >
-              {profileData ? `${profileData}` : 'Войти'}
+              {isAuthenticated ? `${profileData?.name}` : 'Войти'}
             </LinkNav>
           </HeaderContainer>
         </div>
