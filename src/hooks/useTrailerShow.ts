@@ -1,20 +1,22 @@
-interface IUseTrailerShow {
-    onShowTailer: () => void,
-    onCloseTailer: () => void,
-}
+import { useState } from "react";
 
-function useTrailerShow({ onShowTailer,  onCloseTailer }: IUseTrailerShow) {
-  const handleOpenTrailer = () => {
-    onShowTailer();
+function useTrailerShow() {
+  const [isShowTailer, setIsShowTailer] = useState(false);
+  
+  const handleToggleTrailer = () => {
+    if(!isShowTailer) {
+      setIsShowTailer(true)
+    }
   };
 
-  const handleCloseTrailer = () => {
-    onCloseTailer();
-  };
+ const  handleCloseTrailer = () => {
+  setIsShowTailer(false)
+ }
 
   return {
-    handleOpenTrailer,
+    isShowTailer,
     handleCloseTrailer,
+    handleToggleTrailer,
   };
 }
 

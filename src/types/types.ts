@@ -103,6 +103,11 @@ type IFavoritesBody = {
 
 type ITab = 'favorites' | 'account';
 
+interface IOutletContext  {
+  isAuthenticated: boolean;
+  profileData: IProfile | undefined;
+}
+
 export type {
   IFavorite,
   IUser,
@@ -115,5 +120,6 @@ export type {
   IAuthResult,
   IProfile,
   IMoviesByGenre,
-  ITab
+  ITab,
+  IOutletContext
 };

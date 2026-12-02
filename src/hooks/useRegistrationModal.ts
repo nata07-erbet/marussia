@@ -2,12 +2,17 @@ import { useState } from 'react';
 import { usePostRegistrationDataMutation } from '../services/auth-api';
 
 interface IUseRegistrationModal {
-    onClickAuthReg: () => void;
+    onClickAuthReg?: () => void;
     onSubmitSuccess: () => void;
 };
 
 function useRegistrationModal({ onClickAuthReg, onSubmitSuccess }: IUseRegistrationModal) {
   const [isShowPopUpRegister, setIsShowPopUpRegister] = useState(false);
+
+  const showPopUpRegistration = () => {
+    if (!isShowPopUpRegister) setIsShowPopUpRegister(true)
+  };
+
 
   const handleClosePopUpRegister = () => {
     setIsShowPopUpRegister(false);
@@ -15,12 +20,13 @@ function useRegistrationModal({ onClickAuthReg, onSubmitSuccess }: IUseRegistrat
 
   const handleClickAuthPass = () => {
     setIsShowPopUpRegister(false);
-    onClickAuthReg();
+    onClickAuthReg?.();
   };
 
   const handleRegisterSubmit = () => {
     if (dataRegistrationSuccess) {
       onSubmitSuccess();
+      setIsShowPopUpRegister(false);
     } else {
       return;
     }
@@ -29,19 +35,13 @@ function useRegistrationModal({ onClickAuthReg, onSubmitSuccess }: IUseRegistrat
   const [postData, { isSuccess: dataRegistrationSuccess }] =
     usePostRegistrationDataMutation();
 
-  const handleClickEnter = () => {
-    alert(2);
-    // setIsShowSuccessPopUp(false);
-    // // setIsShowPopUpAuth(true);
-  };
-
-  //   const handleClosePopUpSuccess = () => {
-  //     setIsShowSuccessPopUp(false);
-  //   };
+console.log(dataRegistrationSuccess);
 
   return {
-    handleClosePopUpRegister,
     postData,
+    showPopUpRegistration,
+    isShowPopUpRegister,
+    handleClosePopUpRegister,
     handleClickAuthPass,
     handleRegisterSubmit,
   };
