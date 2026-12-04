@@ -6,10 +6,6 @@ import {
   useFetchMoviesRandomQuery,
   useFetchMoviesTopQuery
 } from '../services/movie-api';
-import { Loader } from './loader';
-
-// const YouTubeUrl = 'https://www.youtube.com/embed/jepwfBJVNIA?si=emhhf6gR2oqT52eI';
-// const trailerUrl = `${YouTubeUrl}?autoplay=1&mute=1`
 
 const PageMain = styled.main`
   position: relative

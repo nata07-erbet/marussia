@@ -46,6 +46,8 @@ const LinkNav = styled.a`
 
 function Header() {
   const location = useLocation();
+  const navigate = useNavigate();
+
   const { isAuthenticated, profileData } = useOutletContext<IOutletContext>();
 
   const classNavUser = classNames({
@@ -65,7 +67,6 @@ function Header() {
   });
 
   const {
-    postData,
     showPopUpRegistration,
     isShowPopUpRegister,
     handleClosePopUpRegister,
@@ -74,7 +75,8 @@ function Header() {
   } = useRegistrationModal({
     onSubmitSuccess: () => {
       showPopUpSuccess();
-    }
+    },
+    onSubmitError:() => console.log('error')
   });
 
   const {
@@ -89,6 +91,14 @@ function Header() {
       showPopUpRegistration();
     }
   });
+
+  const handleClickEnter =  () => {
+    if(!isAuthenticated) {
+      showPopUpAuth()
+    } else {
+      navigate(AppRoutes.User);
+    }
+  };
 
   return (
     <>
@@ -129,7 +139,7 @@ function Header() {
             <Search />
             <LinkNav
               className={classNavUser}
-              onClick={showPopUpAuth}
+              onClick={handleClickEnter}
             >
               {isAuthenticated ? `${profileData?.name}` : 'Войти'}
             </LinkNav>
@@ -147,8 +157,7 @@ function Header() {
         isActive={isShowPopUpRegister}
         onClose={handleClosePopUpRegister}
         onClickAuthPass={handleClickAuthPass}
-        onSubmit={handleRegisterSubmit}
-        postData={(data) => postData(data)}
+        onSubmit={handleRegisterSubmit} /// ????
       />
       <SuccessPopUp
         isActive={isShowSuccessPopUp}

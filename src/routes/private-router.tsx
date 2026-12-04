@@ -23,8 +23,6 @@ function PrivateRouter({ children }: { children?: ReactNode }) {
     if (isAuthenticated === undefined) return;
 
     if(!isAuthenticated) {
-      alert ("User is not authenticated"); 
-    } else {
       navigate(AppRoutes.Main);
     }
   })
