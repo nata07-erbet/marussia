@@ -35,7 +35,6 @@ function useRegistrationModal({ onClickAuthReg, onSubmitSuccess, onSubmitError }
     
  
     const handleRegisterSubmitSuccess = () => {
-        console.log(handleRegisterSubmitSuccess); // не сработало
         setIsShowPopUpRegister(false);
         onSubmitSuccess?.();
     };
@@ -51,8 +50,6 @@ function useRegistrationModal({ onClickAuthReg, onSubmitSuccess, onSubmitError }
         handleRegisterSubmitError()
       }
     }, [dataRegistrationSuccess, handleRegisterSubmitSuccess, handleRegisterSubmitError]);
-
-    console.log(dataRegistrationSuccess); //undefined
 
   return {
     showPopUpRegistration,

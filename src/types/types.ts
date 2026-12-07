@@ -23,6 +23,10 @@ type IAuthResult = {
   result: boolean;
 };
 
+type IRegisterResult = {
+  result: true
+};
+
 type ISuccessfulResult = {
   result: boolean;
 };
@@ -118,6 +122,7 @@ export type {
   IMovie,
   IFavoritesBody,
   IAuthResult,
+  IRegisterResult,
   IProfile,
   IMoviesByGenre,
   ITab,

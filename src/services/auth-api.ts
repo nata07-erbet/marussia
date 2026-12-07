@@ -4,6 +4,7 @@ import {
   IAuthResult,
   IAuthInfo,
   IProfile,
+  IRegisterResult,
   IRegisterData,
 } from "../types/types";
 
@@ -35,7 +36,7 @@ const authApi = createApi({
       providesTags: [authApiTag],
     }),
 
-    postRegistrationData: builder.mutation<IAuthResult, IRegisterData>({
+    postRegistrationData: builder.mutation<IRegisterResult, IRegisterData>({
       query: (data) => ({
         url: ReqRoutes.USER,
         method: "POST",

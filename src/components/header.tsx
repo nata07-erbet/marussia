@@ -6,10 +6,10 @@ import classNames from 'classnames';
 import { AuthPopUp } from '../components/pop-up/auth-pop-up';
 import { RegisterPopUp } from '../components/pop-up/register-pop-up';
 import { SuccessPopUp } from '../components/pop-up/success-pop-up';
-import { IOutletContext } from '../types/types';
 import { useAuthModal } from '../hooks/useAuthModal';
 import { useRegistrationModal } from '../hooks/useRegistrationModal';
 import { useSuccessModal } from '../hooks/useSuccessModal';
+import { useSelector } from 'react-redux';
 
 const HeaderComp = styled.header`
   height: 96px;
@@ -48,7 +48,8 @@ function Header() {
   const location = useLocation();
   const navigate = useNavigate();
 
-  const { isAuthenticated, profileData } = useOutletContext<IOutletContext>();
+const isAuthenticated = useSelector((state) =>state.isAuthenticated);
+const profileData = useSelector((state) => state.userData);
 
   const classNavUser = classNames({
     'nav-list__item-link': true,
