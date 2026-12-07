@@ -45,14 +45,14 @@ function useRegistrationModal({ onClickAuthReg, onSubmitSuccess, onSubmitError }
     };
 
     useEffect(() => {
-      if(dataRegistration?.result) {
+      if(dataRegistrationSuccess) {
         handleRegisterSubmitSuccess();
       } else {
         handleRegisterSubmitError()
       }
-    }, [dataRegistration?.result, handleRegisterSubmitSuccess, handleRegisterSubmitError]);
+    }, [dataRegistrationSuccess, handleRegisterSubmitSuccess, handleRegisterSubmitError]);
 
-    console.log(dataRegistration); //undefined
+    console.log(dataRegistrationSuccess); //undefined
 
   return {
     showPopUpRegistration,

@@ -27,8 +27,6 @@ function AuthProvider () {
 
     },[isLogged, isAuthenticated]);
 
-    console.log(isAuthenticated, data, isLogged); 
-
     return (
         <>
         {isLoading && <Loader />}
