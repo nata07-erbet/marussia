@@ -51,6 +51,8 @@ function Header() {
 const isAuthenticated = useSelector((state) =>state.isAuthenticated);
 const profileData = useSelector((state) => state.userData);
 
+console.log(isAuthenticated, profileData);
+
   const classNavUser = classNames({
     'nav-list__item-link': true,
     active: isAuthenticated
