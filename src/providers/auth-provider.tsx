@@ -3,12 +3,12 @@ import { setIsAuthenticated, setProfileData } from '../store/slices/auth-slice';
 import { usePostLoginMutation, useGetProfileQuery } from "../services/auth-api";
 import { useEffect } from "react";
 import { Loader } from "../pages/loader";
-import { useDispatch, useSelector } from "react-redux";
+import { useAppDispatch } from "../hooks/useAppDispatch";
 
 
 function AuthProvider () {
     const { data, isLoading } = useGetProfileQuery();
-    const dispatch = useDispatch();
+    const dispatch = useAppDispatch();
 
     const [_, { data: loginData }] = usePostLoginMutation();
     const isLogged = Boolean(loginData?.result);

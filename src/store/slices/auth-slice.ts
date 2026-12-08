@@ -2,12 +2,12 @@ import { PayloadAction, createSlice } from '@reduxjs/toolkit';
 import { IAuthResult, IProfile } from '../../types/types';
 import { access } from 'fs';
 
-interface iAuthState {
+interface IAuthState {
   isAuthenticated: boolean;
   userData: IProfile | undefined;
 }
 
-const initialStateAuth: iAuthState = {
+const initialState: IAuthState = {
   isAuthenticated: false,
   userData: undefined
 };
@@ -15,22 +15,21 @@ const AUTH_SLICE_KEY = 'auth';
 
 const authSlice = createSlice({
   name: AUTH_SLICE_KEY,
-  initialState: initialStateAuth,
+  initialState,
   reducers: {
     setIsAuthenticated: (state, action: PayloadAction<boolean>) => {
       state.isAuthenticated = action.payload;
     },
     setProfileData: (state, action: PayloadAction<IProfile | undefined>) => {
-        state.userData = action.payload;
+      state.userData = action.payload;
     }
   },
   selectors: {
-    selectIsAuthenticated: (state: iAuthState) => state.isAuthenticated,
-    selectProfileData: (state: iAuthState) => state.isAuthenticated,
-
+    selectIsAuthenticated: (state: IAuthState) => state.isAuthenticated,
+    selectProfileData: (state: IAuthState) => state.userData
   }
 });
 
 export const { setIsAuthenticated, setProfileData } = authSlice.actions;
-export const { selectIsAuthenticated,  selectProfileData} = authSlice.selectors;
+export const { selectIsAuthenticated, selectProfileData } = authSlice.selectors;
 export const authReducer = authSlice.reducer;

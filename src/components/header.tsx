@@ -1,5 +1,5 @@
 import styled from 'styled-components';
-import { useLocation, useNavigate, useOutletContext } from 'react-router';
+import { useLocation, useNavigate } from 'react-router';
 import { AppRoutes, NavMap } from '../const/const';
 import { Search } from './search/search';
 import classNames from 'classnames';
@@ -9,7 +9,11 @@ import { SuccessPopUp } from '../components/pop-up/success-pop-up';
 import { useAuthModal } from '../hooks/useAuthModal';
 import { useRegistrationModal } from '../hooks/useRegistrationModal';
 import { useSuccessModal } from '../hooks/useSuccessModal';
-import { useSelector } from 'react-redux';
+import { useAppSelector } from '../hooks/useAppSelector';
+import {
+  selectIsAuthenticated,
+  selectProfileData
+} from '../store/slices/auth-slice';
 
 const HeaderComp = styled.header`
   height: 96px;
@@ -48,10 +52,10 @@ function Header() {
   const location = useLocation();
   const navigate = useNavigate();
 
-const isAuthenticated = useSelector((state) =>state.isAuthenticated);
-const profileData = useSelector((state) => state.userData);
+  const isAuthenticated = useAppSelector(selectIsAuthenticated);
+  const profileData = useAppSelector(selectProfileData);
 
-console.log(isAuthenticated, profileData);
+  console.log(isAuthenticated, profileData);
 
   const classNavUser = classNames({
     'nav-list__item-link': true,
@@ -79,7 +83,7 @@ console.log(isAuthenticated, profileData);
     onSubmitSuccess: () => {
       showPopUpSuccess();
     },
-    onSubmitError:() => console.log('error')
+    onSubmitError: () => console.log('error')
   });
 
   const {
@@ -95,9 +99,9 @@ console.log(isAuthenticated, profileData);
     }
   });
 
-  const handleClickEnter =  () => {
-    if(!isAuthenticated) {
-      showPopUpAuth()
+  const handleClickEnter = () => {
+    if (!isAuthenticated) {
+      showPopUpAuth();
     } else {
       navigate(AppRoutes.User);
     }
