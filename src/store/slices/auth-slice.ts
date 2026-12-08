@@ -4,12 +4,12 @@ import { access } from 'fs';
 
 interface IAuthState {
   isAuthenticated: boolean;
-  userData: IProfile | undefined;
+  userData: IProfile | null;
 }
 
 const initialState: IAuthState = {
   isAuthenticated: false,
-  userData: undefined
+  userData: null
 };
 const AUTH_SLICE_KEY = 'auth';
 
@@ -20,7 +20,7 @@ const authSlice = createSlice({
     setIsAuthenticated: (state, action: PayloadAction<boolean>) => {
       state.isAuthenticated = action.payload;
     },
-    setProfileData: (state, action: PayloadAction<IProfile | undefined>) => {
+    setProfileData: (state, action: PayloadAction<IProfile | null>) => {
       state.userData = action.payload;
     }
   },

@@ -18,18 +18,18 @@ function AuthProvider () {
             dispatch(setProfileData(data));
             dispatch(setIsAuthenticated(true));
         } else {
-            dispatch(setProfileData(undefined));
+            dispatch(setProfileData(null));
             dispatch(setIsAuthenticated(false));
         }
     }, [data]);
 
     useEffect(() => {
-        if(isLogged) {
+        if(data && isLogged) {
             dispatch(setProfileData(data));
             dispatch(setIsAuthenticated(true))
         }
 
-    },[isLogged]);
+    },[isLogged, data]);
 
     return (
         <>
