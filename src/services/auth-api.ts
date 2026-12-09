@@ -23,6 +23,7 @@ const authApi = createApi({
         url: ReqRoutes.AUTH_LOGOUT,
         method: "GET",
       }),
+      invalidatesTags: [authApiTag], //???
     }),
 
     postLogin: builder.mutation<IAuthResult, IAuthInfo>({
