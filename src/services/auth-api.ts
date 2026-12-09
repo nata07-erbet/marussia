@@ -18,8 +18,11 @@ const authApi = createApi({
   }),
   tagTypes: [authApiTag],
   endpoints: (builder) => ({
-    getLogout: builder.query<IAuthResult, void>({
-      query: () => ReqRoutes.AUTH_LOGOUT,
+    postLogout: builder.mutation<IAuthResult, void>({
+      query: () => ({
+        url: ReqRoutes.AUTH_LOGOUT,
+        method: "GET",
+      }),
     }),
 
     postLogin: builder.mutation<IAuthResult, IAuthInfo>({
@@ -47,7 +50,7 @@ const authApi = createApi({
 });
 
 export const {
-  useGetLogoutQuery,
+  usePostLogoutMutation,
   usePostLoginMutation,
   useGetProfileQuery,
   usePostRegistrationDataMutation,

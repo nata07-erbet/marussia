@@ -1,18 +1,16 @@
-import React, { useState } from 'react';
+import  { useEffect, useState } from 'react';
 import styled from 'styled-components';
 import classNames from 'classnames';
 import { useNavigate } from 'react-router';
-import { useGetProfileQuery, useGetLogoutQuery } from '../services/auth-api';
+import { useGetProfileQuery, usePostLogoutMutation} from '../services/auth-api';
 import { useGetFavoritesQuery } from '../services/favorites-api';
 import { GenreFilmsList } from '../components/genre-films-list';
-import { SamplePage, SamplePageProps } from './sample-page';
-import { Header } from '../components/header';
-import { Footer } from '../components/footer';
+import { SamplePageProps } from './sample-page';
 import { Account } from '../components/account';
 import { AppRoutes } from '../const/const';
 import { ITab } from '../types/types';
-
-type UserPageProps = SamplePageProps & {};
+import { useAppSelector } from '../hooks/useAppSelector';
+import { selectIsAuthenticated } from '../store/slices/auth-slice';
 
 const TitleOfGenre = styled.h2`
   position: relative;
@@ -71,19 +69,17 @@ const TextButton = styled.span`
   color: #fff;
 `;
 
-function UserPage({ ...props }: UserPageProps) {
+function UserPage() {
+  const navigate = useNavigate();
+
   const [activeTab, setActiveTab] = useState<ITab>('favorites');
-
-  const [isLogin, setIsLogin] = useState(true);
-
-  const { data: userData } = useGetProfileQuery();
+  const isAuthenticated  = useAppSelector(selectIsAuthenticated);
 
   const { data: favoritesFilms, isSuccess: isLoadFavoritesFilms } =
     useGetFavoritesQuery();
 
-  const { isSuccess } = useGetLogoutQuery();
-
-  const navigate = useNavigate();
+  const { data: userData } = useGetProfileQuery();
+  const [postLogout, { isSuccess }] = usePostLogoutMutation();
 
   const tabFavoriteClass = classNames({
     'tab-favorite': true,
@@ -97,11 +93,14 @@ function UserPage({ ...props }: UserPageProps) {
   const handleClickAuth = () => {};
 
   const handleExitUser = () => {
-    if (isSuccess) {
-      setIsLogin(false);
+    postLogout();
+  };
+
+  useEffect(() => {
+    if(isSuccess) {
       navigate(AppRoutes.Main);
     }
-  };
+  });
 
   return (
     <>
@@ -174,7 +173,6 @@ function UserPage({ ...props }: UserPageProps) {
           </Button>
         </WrapperButton>
       </section>
-      <Footer />
     </>
   );
 }
