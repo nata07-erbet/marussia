@@ -1,16 +1,19 @@
-import  { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import styled from 'styled-components';
 import classNames from 'classnames';
 import { useNavigate } from 'react-router';
-import { useGetProfileQuery, usePostLogoutMutation} from '../services/auth-api';
+import {
+  useGetProfileQuery,
+  usePostLogoutMutation
+} from '../services/auth-api';
 import { useGetFavoritesQuery } from '../services/favorites-api';
 import { GenreFilmsList } from '../components/genre-films-list';
-import { SamplePageProps } from './sample-page';
 import { Account } from '../components/account';
 import { AppRoutes } from '../const/const';
-import { ITab } from '../types/types';
 import { useAppDispatch } from '../hooks/useAppDispatch';
 import { setIsAuthenticated } from '../store/slices/auth-slice';
+import { Tabs } from '../components/tabs';
+import { Favorite, User } from '../images/icons';
 
 const TitleOfGenre = styled.h2`
   position: relative;
@@ -25,33 +28,10 @@ const WrapperTabs = styled.div`
   gap: 64px;
 `;
 
-const IconWrapper = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 8px;
-`;
-
 const WrapperButton = styled.div`
   display: flex;
   justify-content: space-around;
   margin-top: 64px;
-`;
-
-const IconFavorite = styled.svg`{
-  position: absolute
-}`;
-
-const IconUser = styled.svg`{
-  position: absolute
-}`;
-
-const Tab = styled.button`
-  font-weight: 400;
-  font-size: 24px;
-  line-height: 133%;
-  color: #fff;
-  background-color: transparent;
-  border: none;
 `;
 
 const Button = styled.button`
@@ -73,29 +53,20 @@ function UserPage() {
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
 
-  const [activeTab, setActiveTab] = useState<ITab>('favorites');
- 
   const { data: favoritesFilms, isSuccess: isLoadFavoritesFilms } =
     useGetFavoritesQuery();
+    
+  const [activeTab, setActiveTab] = useState<string>('favorites');
 
   const { data: userData } = useGetProfileQuery();
   const [postLogout, { isSuccess }] = usePostLogoutMutation();
-
-  const tabFavoriteClass = classNames({
-    'tab-favorite': true,
-    active: activeTab
-  });
-
-  const handleClickTab = () => {
-    setActiveTab((prev) => prev === 'favorites' ? 'account' : 'favorites')
-  };
 
   const handleExitUser = () => {
     postLogout();
   };
 
   useEffect(() => {
-    if(isSuccess) {
+    if (isSuccess) {
       navigate(AppRoutes.Main);
       dispatch(setIsAuthenticated(false));
     }
@@ -105,25 +76,26 @@ function UserPage() {
     <>
       <section className='genre-films'>
         <TitleOfGenre className='genre-films__title'>Мой аккаунт</TitleOfGenre>
-        <WrapperTabs>
-          <IconWrapper
-            className={classNames('tab-favorite', {
-              active: activeTab === 'favorites'
-            })}
-          >
-           
+        <Tabs
+          onTabChange={setActiveTab}
+          defaultTabId={activeTab}
+          tabs={[
+            {
+              id: 'favorites',
+              icon: <Favorite />,
+              children: 'Избранное',
+            },
+            {
+              id: 'account',
+              icon: <User />,
+              children: 'Аккаунт',
+            },  
 
-            <Tab onClick={handleClickTab}>Избранные фильмы</Tab>
-          </IconWrapper>
-          <IconWrapper className={classNames('tab-user', {
-              active: activeTab === 'account'
-            })}>
-            <Tab  onClick={handleClickTab}>Настройка аккаунта</Tab>
-          </IconWrapper>
-        </WrapperTabs>
+          ]}
+        ></Tabs>
         <div
           className={classNames('favorites', {
-            'visually-hidden': activeTab  === 'account'
+            'visually-hidden': activeTab === 'account'
           })}
         >
           {isLoadFavoritesFilms && <GenreFilmsList films={favoritesFilms} />}
