@@ -55,7 +55,7 @@ function UserPage() {
 
   const { data: favoritesFilms, isSuccess: isLoadFavoritesFilms } =
     useGetFavoritesQuery();
-    
+
   const [activeTab, setActiveTab] = useState<string>('favorites');
 
   const { data: userData } = useGetProfileQuery();
@@ -77,28 +77,29 @@ function UserPage() {
       <section className='genre-films'>
         <TitleOfGenre className='genre-films__title'>Мой аккаунт</TitleOfGenre>
         <Tabs
-          onTabChange={setActiveTab}
-          defaultTabId={activeTab}
           tabs={[
             {
               id: 'favorites',
               icon: <Favorite />,
-              children: 'Избранное',
+              children: 'Избранное'
             },
             {
               id: 'account',
               icon: <User />,
-              children: 'Аккаунт',
-            },  
-
+              children: 'Аккаунт'
+            }
           ]}
+          onTabChange={setActiveTab}
+          defaultTabId={activeTab}
         ></Tabs>
         <div
           className={classNames('favorites', {
             'visually-hidden': activeTab === 'account'
           })}
         >
-          {isLoadFavoritesFilms && <GenreFilmsList films={favoritesFilms} />}
+          {(isLoadFavoritesFilms && activeTab === 'favorites') && (
+            <GenreFilmsList films={favoritesFilms} />
+          )}
         </div>
 
         <div
@@ -106,11 +107,13 @@ function UserPage() {
             'visually-hidden': activeTab === 'favorites'
           })}
         >
-          <Account
-            userName={userData && userData.name}
-            userMail={userData && userData.email}
-            onHandleExitUser={handleExitUser}
-          />
+          {activeTab === 'account' && (
+            <Account
+              userName={userData && userData.name}
+              userMail={userData && userData.email}
+              onHandleExitUser={handleExitUser}
+            />
+          )}
         </div>
 
         <WrapperButton>
