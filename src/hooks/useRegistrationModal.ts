@@ -1,12 +1,14 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { usePostRegistrationDataMutation } from '../services/auth-api';
+import { IRegisterData } from '../types/types';
 
 interface IUseRegistrationModal {
     onClickAuthReg?: () => void;
-    onSubmitSuccess: () => void;
+    onSubmitSuccess?: () => void;
+    onSubmitError?:() => void;
 };
 
-function useRegistrationModal({ onClickAuthReg, onSubmitSuccess }: IUseRegistrationModal) {
+function useRegistrationModal({ onClickAuthReg, onSubmitSuccess, onSubmitError }: IUseRegistrationModal) {
   const [isShowPopUpRegister, setIsShowPopUpRegister] = useState(false);
 
   const showPopUpRegistration = () => {
@@ -23,22 +25,33 @@ function useRegistrationModal({ onClickAuthReg, onSubmitSuccess }: IUseRegistrat
     onClickAuthReg?.();
   };
 
-  const handleRegisterSubmit = () => {
-    if (dataRegistrationSuccess) {
-      onSubmitSuccess();
-      setIsShowPopUpRegister(false);
-    } else {
-      return;
-    }
-  };
-
-  const [postData, { isSuccess: dataRegistrationSuccess }] =
+  const [postData, { data: dataRegistration, isSuccess: dataRegistrationSuccess }] =
     usePostRegistrationDataMutation();
 
-console.log(dataRegistrationSuccess);
+
+  const handleRegisterSubmit = (data: IRegisterData) => {
+    postData(data);
+    };
+    
+ 
+    const handleRegisterSubmitSuccess = () => {
+        setIsShowPopUpRegister(false);
+        onSubmitSuccess?.();
+    };
+
+    const handleRegisterSubmitError = () => {
+      onSubmitError?.();
+    };
+
+    useEffect(() => {
+      if(dataRegistrationSuccess) {
+        handleRegisterSubmitSuccess();
+      } else {
+        handleRegisterSubmitError()
+      }
+    }, [dataRegistrationSuccess, handleRegisterSubmitSuccess, handleRegisterSubmitError]);
 
   return {
-    postData,
     showPopUpRegistration,
     isShowPopUpRegister,
     handleClosePopUpRegister,
@@ -48,3 +61,4 @@ console.log(dataRegistrationSuccess);
 }
 
 export { useRegistrationModal };
+

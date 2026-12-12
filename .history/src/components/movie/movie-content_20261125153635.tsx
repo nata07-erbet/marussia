@@ -1,5 +1,0 @@
-function MovieContent () {
-    return (
-
-    );
-}

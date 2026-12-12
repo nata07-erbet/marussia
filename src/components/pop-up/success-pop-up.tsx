@@ -51,6 +51,7 @@ type AuthPopUpProps = PopUpSampleProps & {
 function SuccessPopUp({ onClickEnterSuccess, ...props }: AuthPopUpProps) {
 
   const handleClickEnterSuccess = () => {
+    console.log('handleClickEnterSuccess');
     onClickEnterSuccess();
   };
 

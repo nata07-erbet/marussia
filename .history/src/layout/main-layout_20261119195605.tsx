@@ -1,3 +1,0 @@
-function MainOutlet () {
-    return 
-}
