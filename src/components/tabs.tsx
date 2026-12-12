@@ -1,13 +1,21 @@
 import styled from 'styled-components';
 import React, { PropsWithChildren, useState } from 'react';
 
-const IconWrapper = styled.div`
+const IconWrapper = styled.button`
   display: flex;
   align-items: center;
   gap: 8px;
+  color: #fff;
+  background-color: transparent;
+  border: none
+
+  &[data-active ='active']: border-bottom: 1.50px solid #dc5dfc;
+
 `;
 
-const Icon = styled.span``;
+const Icon = styled.span`
+  position: absolute; 
+`;
 
 const Label = styled.label`
   font-weight: 400;
@@ -19,7 +27,6 @@ const WrapperTabs = styled.div`
   display: flex;
   gap: 64px;
 `;
-
 
 type TabProps<TabId extends string> = PropsWithChildren<{
   id: TabId;
@@ -70,7 +77,7 @@ function Tabs<TabId extends string>({
           key={index}
           active={tab.id === activeId}
           icon={tab.icon}
-          onClick={() => { //????
+          onClick={() => {
             handleClickTab(tab.id);
             tab.onClick?.();
           }}
