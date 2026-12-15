@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import styled from 'styled-components';
 import { SearchList } from './search-list';
-import { moviesJSON } from '../../mocks/movies';
+import { moviesJSON } from '../../mocks/data/movies';
 import { getFromJsonToMovies } from '../../utils/utils';
 
 const SearchWrapper = styled.div`

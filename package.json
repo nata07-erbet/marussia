@@ -37,5 +37,10 @@
     "prettier": "^3.7.4",
     "typescript": "^7.0.2",
     "vite": "^7.2.4"
+  },
+  "msw": {
+    "workerDirectory": [
+      "public"
+    ]
   }
 }
