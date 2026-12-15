@@ -7,11 +7,26 @@ import { GlobalStyles } from './globalStyles';
 
 const root = createRoot(document.getElementById("root") as HTMLElement);
 
-root.render(
-  <StrictMode>
-    <Provider store={store}>
-      <GlobalStyles />
-      <App />
-    </Provider>
-  </StrictMode>,
-);
+async function enableMocking () {
+  if(import.meta.env.DEV) {
+    const { worker } = await import('./mocks/data/browser');
+
+    await worker.start();
+  }
+
+};
+
+async function starApp () {
+  await enableMocking();
+
+  root.render(
+    <StrictMode>
+      <Provider store={store}>
+        <GlobalStyles />
+        <App />
+      </Provider>
+    </StrictMode>,
+  );
+}
+
+starApp();

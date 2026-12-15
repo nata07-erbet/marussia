@@ -79,8 +79,7 @@ const Button = styled.button`
 
 type AuthPopUpProps = PopUpSampleProps & {
   onClickAuthPass: () => void;
-  onSubmit: () => void;
-  postData: (data: IRegisterData) => void;
+  onSubmit: (data: IRegisterData) => void;
 };
 
 type IFormData = {
@@ -94,7 +93,6 @@ type IFormData = {
 function RegisterPopUp({
   onClickAuthPass,
   onSubmit,
-  postData,
   ...props
 }: AuthPopUpProps) {
 
@@ -110,8 +108,7 @@ function RegisterPopUp({
 
   const onSubmitData = async (data: IFormData) => {
     try {
-      postData(data);
-      onSubmit();
+      onSubmit(data);
     } catch (error) {
       console.log(errors);
     }

@@ -1,38 +1,23 @@
 import { ReactNode, useEffect, useState } from 'react';
-import { Loader } from '../pages/loader';
-import { useGetProfileQuery } from '../services/user-api';
-import { useNavigate } from 'react-router';
+import { Outlet, useNavigate } from 'react-router';
 import { AppRoutes } from '../const/const';
+import { useAppSelector } from '../hooks/useAppSelector';
+import { selectIsAuthenticated } from '../store/slices/auth-slice';
 
 function PrivateRouter({ children }: { children?: ReactNode }) {
-  const { data, error, isLoading } = useGetProfileQuery();
-  
-  const [ isAuthenticated, setIsAuthenticated ] = useState< boolean | undefined >();
-
   const navigate = useNavigate();
 
+  const isAuthenticated = useAppSelector(selectIsAuthenticated);
+
   useEffect(() => {
-    if(!isLoading) {
-      setIsAuthenticated(true)
-    } else {
-      setIsAuthenticated(false)
-    }
-  }, [data, error, isLoading ]);
-
-  useEffect (() => {
-    if (isAuthenticated === undefined) return;
-
-    if(!isAuthenticated) {
-      alert ("User is not authenticated"); 
-    } else {
+    if (!isAuthenticated) {
       navigate(AppRoutes.Main);
     }
-  })
+  });
 
   return (
     <>
-      {isLoading && <Loader />}
-      {children}
+      <Outlet />
     </>
   );
 }

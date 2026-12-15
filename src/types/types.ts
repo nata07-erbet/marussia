@@ -23,6 +23,10 @@ type IAuthResult = {
   result: boolean;
 };
 
+type IRegisterResult = {
+  result: true;
+};
+
 type ISuccessfulResult = {
   result: boolean;
 };
@@ -43,8 +47,8 @@ type IMovie = {
   title: string;
   originalTitle: string;
   language: string;
-  relaseYear?: number;     
-  releaseYear?: number; 
+  relaseYear?: number;
+  releaseYear?: number;
   releaseDate: string;
   genres: string[];
   plot: string;
@@ -75,13 +79,13 @@ type IMoviesByGenre = {
   originalTitle: string;
   language: string;
   releaseYear: number;
-  releaseDate: string; 
+  releaseDate: string;
   genres: string[];
   plot: string;
   runtime: number;
-  revenue: string; 
+  revenue: string;
   homepage: string;
-  status: "released" | string
+  status: 'released' | string;
   posterUrl: string;
   backdropUrl: string;
   trailerUrl: string;
@@ -103,11 +107,6 @@ type IFavoritesBody = {
 
 type ITab = 'favorites' | 'account';
 
-interface IOutletContext  {
-  isAuthenticated: boolean;
-  profileData: IProfile | undefined;
-}
-
 export type {
   IFavorite,
   IUser,
@@ -118,8 +117,8 @@ export type {
   IMovie,
   IFavoritesBody,
   IAuthResult,
+  IRegisterResult,
   IProfile,
   IMoviesByGenre,
-  ITab,
-  IOutletContext
+  ITab
 };

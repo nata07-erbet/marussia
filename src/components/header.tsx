@@ -1,15 +1,19 @@
 import styled from 'styled-components';
-import { useLocation, useNavigate, useOutletContext } from 'react-router';
+import { useLocation, useNavigate } from 'react-router';
 import { AppRoutes, NavMap } from '../const/const';
 import { Search } from './search/search';
 import classNames from 'classnames';
 import { AuthPopUp } from '../components/pop-up/auth-pop-up';
 import { RegisterPopUp } from '../components/pop-up/register-pop-up';
 import { SuccessPopUp } from '../components/pop-up/success-pop-up';
-import { IOutletContext } from '../types/types';
 import { useAuthModal } from '../hooks/useAuthModal';
 import { useRegistrationModal } from '../hooks/useRegistrationModal';
 import { useSuccessModal } from '../hooks/useSuccessModal';
+import { useAppSelector } from '../hooks/useAppSelector';
+import {
+  selectIsAuthenticated,
+  selectProfileData
+} from '../store/slices/auth-slice';
 
 const HeaderComp = styled.header`
   height: 96px;
@@ -46,7 +50,12 @@ const LinkNav = styled.a`
 
 function Header() {
   const location = useLocation();
-  const { isAuthenticated, profileData } = useOutletContext<IOutletContext>();
+  const navigate = useNavigate();
+
+  const isAuthenticated = useAppSelector(selectIsAuthenticated);
+  const profileData = useAppSelector(selectProfileData);
+
+  console.log(isAuthenticated, profileData);
 
   const classNavUser = classNames({
     'nav-list__item-link': true,
@@ -65,7 +74,6 @@ function Header() {
   });
 
   const {
-    postData,
     showPopUpRegistration,
     isShowPopUpRegister,
     handleClosePopUpRegister,
@@ -74,7 +82,8 @@ function Header() {
   } = useRegistrationModal({
     onSubmitSuccess: () => {
       showPopUpSuccess();
-    }
+    },
+    onSubmitError: () => console.log('error')
   });
 
   const {
@@ -89,6 +98,14 @@ function Header() {
       showPopUpRegistration();
     }
   });
+
+  const handleClickEnter = () => {
+    if (!isAuthenticated) {
+      showPopUpAuth();
+    } else {
+      navigate(AppRoutes.User);
+    }
+  };
 
   return (
     <>
@@ -129,7 +146,7 @@ function Header() {
             <Search />
             <LinkNav
               className={classNavUser}
-              onClick={showPopUpAuth}
+              onClick={handleClickEnter}
             >
               {isAuthenticated ? `${profileData?.name}` : 'Войти'}
             </LinkNav>
@@ -147,8 +164,7 @@ function Header() {
         isActive={isShowPopUpRegister}
         onClose={handleClosePopUpRegister}
         onClickAuthPass={handleClickAuthPass}
-        onSubmit={handleRegisterSubmit}
-        postData={(data) => postData(data)}
+        onSubmit={handleRegisterSubmit} /// ????
       />
       <SuccessPopUp
         isActive={isShowSuccessPopUp}

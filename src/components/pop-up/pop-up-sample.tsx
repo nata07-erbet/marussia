@@ -42,10 +42,6 @@ type PopUpSampleProps = PropsWithChildren<{
 }>;
 
 function PopUpSample({ children, onClose, isActive = true }: PopUpSampleProps) {
-  const [isShowPopUpAuth, setIsShowPopUpAuth] = useState(false);
-  const [isShowPopUpRegister, setIsShowPopUpRegister] = useState(false);
-  const [isShowSuccessPopUp, setIsShowSuccessPopUp] = useState(false);
-  
   useEffect(() => {
     if (isActive) {
       document.body.style.overflow = 'hidden';
@@ -55,6 +51,13 @@ function PopUpSample({ children, onClose, isActive = true }: PopUpSampleProps) {
 
     return () => {
       document.body.style.overflow = 'auto';
+    };
+  });
+
+  useEffect(() => {
+    document.addEventListener('keydown', handleCloseEsc);
+    return () => {
+      document.removeEventListener('keydown', handleCloseEsc);
     };
   });
 
@@ -73,12 +76,7 @@ function PopUpSample({ children, onClose, isActive = true }: PopUpSampleProps) {
     onClose();
   };
 
-  useEffect(() => {
-    document.addEventListener('keydown', handleCloseEsc);
-    return () => {
-      document.removeEventListener('keydown', handleCloseEsc);
-    };
-  });
+
 
   return (
     <Portal>

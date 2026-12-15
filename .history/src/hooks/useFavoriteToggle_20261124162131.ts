@@ -1,5 +1,0 @@
-function useFavoriteToggle () {
-    return {
-        
-    }
-}

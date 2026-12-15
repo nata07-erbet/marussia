@@ -1,5 +1,0 @@
-function Trailer () {
-    return ();
-}
-
-export { }

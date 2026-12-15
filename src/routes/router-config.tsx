@@ -32,11 +32,10 @@ const routerConfig = [
             element: <FilmPage />
           },
           {
-            path: AppRoutes.Auth,
             element: <PrivateRouter />,
             children: [
               {
-                path: 'user',
+                path: AppRoutes.User,
                 element: <UserPage />
               }
             ]

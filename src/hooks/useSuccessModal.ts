@@ -11,10 +11,11 @@ function useSuccessModal ({ onSignUp }: IUseSuccessModal) {
    const showPopUpSuccess = () => {
     if(!isShowSuccessPopUp) {
       setIsShowSuccessPopUp(true);
-    }
+    } 
    };
 
   const handleClickEnterSuccess= () => {
+    console.log('setIsShowSuccessPopUp(false)');
     setIsShowSuccessPopUp(false);
     onSignUp();
   };

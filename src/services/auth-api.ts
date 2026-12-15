@@ -1,40 +1,60 @@
-import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
-import { BASE_URL, ReqRoutes } from '../const/const';
-import { IAuthResult, IAuthInfo, IProfile, IRegisterData } from '../types/types';
+import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import { BASE_URL, ReqRoutes } from "../const/const";
+import {
+  IAuthResult,
+  IAuthInfo,
+  IProfile,
+  IRegisterResult,
+  IRegisterData,
+} from "../types/types";
+
+const authApiTag = "Auth";
 
 const authApi = createApi({
-  reducerPath: 'authApi',
+  reducerPath: "authApi",
   baseQuery: fetchBaseQuery({
     baseUrl: BASE_URL,
-    credentials: 'include'
-    }),
+    credentials: "include",
+  }),
+  tagTypes: [authApiTag],
   endpoints: (builder) => ({
-    getLogout: builder.query<IAuthResult, void>({
-      query: () => ReqRoutes.AUTH_LOGOUT
+    postLogout: builder.mutation<IAuthResult, void>({
+      query: () => ({
+        url: ReqRoutes.AUTH_LOGOUT,
+        method: "GET",
+      }),
+      invalidatesTags: [authApiTag], //???
     }),
 
     postLogin: builder.mutation<IAuthResult, IAuthInfo>({
       query: (credentials) => ({
         url: ReqRoutes.AUTH_LOGIN,
-        method: 'POST',
-        body: credentials
-      })
+        method: "POST",
+        body: credentials,
+      }),
+      invalidatesTags: [authApiTag],
     }),
 
     getProfile: builder.query<IProfile, void>({
       query: () => ReqRoutes.PROFILE,
+      providesTags: [authApiTag],
     }),
 
-    postRegistrationData: builder.mutation<IAuthResult, IRegisterData>({
+    postRegistrationData: builder.mutation<IRegisterResult, IRegisterData>({
       query: (data) => ({
         url: ReqRoutes.USER,
-        method: 'POST',
-        body: data
-      })
-    })
-  })
+        method: "POST",
+        body: data,
+      }),
+    }),
+  }),
 });
 
-export const { useGetLogoutQuery, usePostLoginMutation, useGetProfileQuery, usePostRegistrationDataMutation } = authApi;
+export const {
+  usePostLogoutMutation,
+  usePostLoginMutation,
+  useGetProfileQuery,
+  usePostRegistrationDataMutation,
+} = authApi;
 
 export { authApi };

@@ -1,7 +1,0 @@
-function MovieContent () {
-    return (
-
-    );
-}
-
-export { }

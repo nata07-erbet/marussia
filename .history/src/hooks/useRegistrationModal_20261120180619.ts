@@ -1,6 +1,0 @@
-function useRegistrationModal () {
-
-
-};
-
-export { useRegistrationModal }
