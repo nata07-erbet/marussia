@@ -7,17 +7,16 @@ const IconWrapper = styled.button`
   gap: 8px;
   color: #fff;
   background-color: transparent;
-  border: none
+  border: none;
 
   &[data-active ='active']: border-bottom: 1.50px solid #dc5dfc;
 
 `;
 
 const Icon = styled.span`
-  position: absolute; 
 `;
 
-const Label = styled.label`
+const Label = styled.span`
   font-weight: 400;
   font-size: 24px;
   line-height: 133%;
@@ -82,7 +81,9 @@ function Tabs<TabId extends string>({
             tab.onClick?.();
           }}
           id={tab.id}
-        ></Tab>
+        >
+          {tab.children}
+        </Tab>
       ))}
     </WrapperTabs>
   );
