@@ -6,8 +6,7 @@ import {
   useGetProfileQuery,
   usePostLogoutMutation
 } from '../services/auth-api';
-import { useGetFavoritesQuery } from '../services/favorites-api';
-import { GenreFilmsList } from '../components/genre-films-list';
+import { FavoriteFilms } from '../components/favorite-films';
 import { Account } from '../components/account';
 import { AppRoutes } from '../const/const';
 import { useAppDispatch } from '../hooks/useAppDispatch';
@@ -53,9 +52,6 @@ function UserPage() {
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
 
-  const { data: favoritesFilms, isSuccess: isLoadFavoritesFilms } =
-    useGetFavoritesQuery();
-
   const [activeTab, setActiveTab] = useState<string>('favorites');
 
   const { data: userData } = useGetProfileQuery();
@@ -97,8 +93,8 @@ function UserPage() {
             'visually-hidden': activeTab === 'account'
           })}
         >
-          {(isLoadFavoritesFilms && activeTab === 'favorites') && (
-            <GenreFilmsList films={favoritesFilms} />
+          {( activeTab === 'favorites') && (
+            <FavoriteFilms/>
           )}
         </div>
 
