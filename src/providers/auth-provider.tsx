@@ -1,16 +1,17 @@
 import { Outlet } from "react-router-dom";
 import { setIsAuthenticated, setProfileData } from '../store/slices/auth-slice';
-import { usePostLoginMutation, useGetProfileQuery } from "../services/auth-api";
+import { usePostLoginMutation, useGetProfileQuery, usePostLogoutMutation } from "../services/auth-api";
 import { useEffect } from "react";
 import { Loader } from "../pages/loader";
 import { useAppDispatch } from "../hooks/useAppDispatch";
 
 
 function AuthProvider () {
-    const { data, isLoading } = useGetProfileQuery();
     const dispatch = useAppDispatch();
 
-    const [_, { data: loginData }] = usePostLoginMutation();
+    const { data, isLoading } = useGetProfileQuery();
+    const [_postLogin, { data: loginData }] = usePostLoginMutation();
+
     const isLogged = Boolean(loginData?.result);
 
     useEffect(() =>  {

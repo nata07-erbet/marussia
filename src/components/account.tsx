@@ -1,5 +1,6 @@
-import React from 'react';
 import styled from 'styled-components';
+import { usePostLogoutMutation } from '../services/auth-api';
+import { IProfile } from '../types/types';
 
 const WrapperAccount = styled.div`
   display: grid;
@@ -76,18 +77,16 @@ const TextButton = styled.span`
 `;
 
 type AccountProps = {
-  userName: string | undefined;
-  userMail: string | undefined;
-  onHandleExitUser: () => void;
+  name: IProfile['name'] | undefined;
+  email: IProfile['email'] | undefined;
 };
 
-function Account({ userName, userMail, onHandleExitUser }: AccountProps) {
-
-  const handleExitUser = () => {
-    onHandleExitUser();
-  };
-
-
+function Account({ name, email }: AccountProps) {
+  const [ postLogout, { isSuccess} ] = usePostLogoutMutation();
+  
+const handleExitUser = () => {
+  postLogout();
+}
   return (
     <>
       <WrapperAccount className='wrapper-account'>
@@ -110,7 +109,7 @@ function Account({ userName, userMail, onHandleExitUser }: AccountProps) {
         <AccountContent className='account__content'>
           <AccountLabel className='account__label'>Имя Фамилия</AccountLabel>
           <AccountValue className='account__value'>
-            {userName}
+            {name}
           </AccountValue>
         </AccountContent>
         <Icon className='icon'>
@@ -123,7 +122,7 @@ function Account({ userName, userMail, onHandleExitUser }: AccountProps) {
             Электронная почта
           </AccountLabel>
           <AccountValue className='account__value'>
-            {userMail}
+            {email}
           </AccountValue>
         </AccountContent>
       </WrapperAccount>

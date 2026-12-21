@@ -2,10 +2,9 @@ import { useEffect, useState } from 'react';
 import styled from 'styled-components';
 import classNames from 'classnames';
 import { useNavigate } from 'react-router';
-import {
-  useGetProfileQuery,
-  usePostLogoutMutation
-} from '../services/auth-api';
+import { useAppSelector } from '../hooks/useAppSelector';
+import { selectIsAuthenticated, selectProfileData } from '../store/slices/auth-slice';
+
 import { FavoriteFilms } from '../components/favorite-films';
 import { Account } from '../components/account';
 import { AppRoutes } from '../const/const';
@@ -53,16 +52,12 @@ function UserPage() {
   const dispatch = useAppDispatch();
 
   const [activeTab, setActiveTab] = useState<string>('favorites');
+  const profileData = useAppSelector(selectProfileData);
+  const isAuthenticated = useAppSelector(selectIsAuthenticated);
 
-  const { data: userData } = useGetProfileQuery();
-  const [postLogout, { isSuccess }] = usePostLogoutMutation();
-
-  const handleExitUser = () => {
-    postLogout();
-  };
 
   useEffect(() => {
-    if (isSuccess) {
+    if (isAuthenticated) {
       navigate(AppRoutes.Main);
       dispatch(setIsAuthenticated(false));
     }
@@ -105,9 +100,8 @@ function UserPage() {
         >
           {activeTab === 'account' && (
             <Account
-              userName={userData && userData.name}
-              userMail={userData && userData.email}
-              onHandleExitUser={handleExitUser}
+              name={profileData?.name}
+              email={profileData?.email}
             />
           )}
         </div>
