@@ -48,20 +48,9 @@ const TextButton = styled.span`
 `;
 
 function UserPage() {
-  const navigate = useNavigate();
-  const dispatch = useAppDispatch();
-
   const [activeTab, setActiveTab] = useState<string>('favorites');
   const profileData = useAppSelector(selectProfileData);
-  const isAuthenticated = useAppSelector(selectIsAuthenticated);
 
-
-  useEffect(() => {
-    if (isAuthenticated) {
-      navigate(AppRoutes.Main);
-      dispatch(setIsAuthenticated(false));
-    }
-  });
 
   return (
     <>

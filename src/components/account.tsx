@@ -2,6 +2,7 @@ import styled from 'styled-components';
 import { usePostLogoutMutation } from '../services/auth-api';
 import { IProfile } from '../types/types';
 
+
 const WrapperAccount = styled.div`
   display: grid;
   grid-template-columns: auto 1fr;
