@@ -21,7 +21,7 @@ function Favorite({ stroke, className, style, onClick }: IconProps) {
   );
 }
 
-function User({...props}: IconProps) {
+function User(props: IconProps) {
   return (
     <svg
       width='24'
